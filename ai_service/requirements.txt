@@ -1,0 +1,7 @@
+xlrd==1.2.0
+pandas
+numpy
+scikit-learn
+fastapi
+uvicorn
+openpyxl

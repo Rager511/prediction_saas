@@ -1,0 +1,54 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/prediction_saas
+    username: imad
+    password: imad
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  application:
+    name: prediction-saas-backend
+
+management:
+  endpoints:
+    web:
+      base-path: /actuator
+      exposure:
+        include: health, info, metrics, prometheus
+  metrics:
+    enable:
+      all: true
+      
+  endpoint:
+    health:
+      show-details: always             
+server:
+  port: 8080
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      aiService:
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+        permittedNumberOfCallsInHalfOpenState: 3
+  retry:
+    instances:
+      aiService:
+        max-attempts: 3
+        wait-duration: 2s
+  
+redis:
+  image: redis:7
+  container_name: redis
+  ports:
+    - "6379:6379"
+  restart: always
